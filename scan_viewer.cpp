@@ -432,19 +432,18 @@ public:
             exit(EXIT_FAILURE);
         }
 
-        loadDefaultData();
-
         glGenVertexArrays(1, &vao);
         glGenBuffers(1, &vbo);
         glBindVertexArray(vao);
         glBindBuffer(GL_ARRAY_BUFFER, vbo);
-        glBufferData(GL_ARRAY_BUFFER, points.size() * sizeof(Point3D), points.data(), GL_STATIC_DRAW);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Point3D), (void*)0);
         glEnableVertexAttribArray(0);
         GLenum err = glGetError();
         if (err != GL_NO_ERROR) {
             std::cerr << "OpenGL error during initialization: " << err << std::endl;
         }
+
+        loadDefaultData();
 
         filterParams.push_back(0.5f);
         glPointSize(2.0f);
@@ -540,7 +539,7 @@ public:
                             for (float& count : hist) count /= maxCount;  // Normalize to 0-1
                         }
                         ImGui::PlotHistogram("Z Histogram", hist.data(), bins, 0, nullptr, 0.0f, 1.0f, ImVec2(0, 100));
-                        ImGui::SliderFloat2("Filter Range (μm)", &filterLowCutoff, rawZMin, rawZMax, "%.3f");
+                        ImGui::SliderFloat2("Filter Range (demo)", &filterLowCutoff, rawZMin, rawZMax, "%.3f");
                         if (ImGui::IsItemEdited()) {
                             applyFourierFilter();
                         }
